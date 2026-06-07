@@ -1,0 +1,15 @@
+{
+  "Mode": "WSUS",      
+  "Servers": ["client1","client2","client3"],
+  "CredentialFile": "./creds.xml",    
+  "AutoReboot": true,
+  "OfflineShare": "\\\\fileserver\\updates",    
+  "RemoteTempPath": "C:\\Windows\\Temp\\PatchPush",
+  "LogRoot": "./logs",
+  "ReportPath": "./logs/report.html"
+}
+
+# Notes:
+# - Mode: "WSUS" or "Offline"
+# - If using Offline mode, put MSU files in OfflineShare. The orchestrator will copy them to each client.
+# - Create a PSCredential and export with: `Get-Credential | Export-Clixml -Path ./creds.xml`
